@@ -1,18 +1,31 @@
-import { Body, Controller, Get, Param, Put } from '@nestjs/common';
-import { PaymentResponseDto, UpdatePaymentStatusDto } from '@payment/client';
+import { Body, Controller, Get, Param, Post, Put } from '@nestjs/common';
+import {
+  CreatePaymentDto,
+  PaymentResponseDto,
+  UpdatePaymentStatusDto,
+} from './payment.dto';
 import { PaymentService } from './payment.service';
 
 /**
- * HTTP controller for the Payment bounded context.
+ * REST API surface of the standalone Payment microservice.
  *
- * Controllers belong to the *impl* package because they expose the module's
- * behavior over the transport layer. Other contexts must not depend on this
- * controller; they should interact with the {@link PaymentPort} contract
- * exposed by `@modular/client` instead.
+ * The path layout intentionally matches the original modular monolith
+ * controller so that callers only need to change the base URL.
  */
 @Controller('/api/v1/payments')
 export class PaymentController {
   constructor(private readonly paymentService: PaymentService) {}
+
+  /**
+   * Create a payment for an order.
+   *
+   * @param dto - Payment creation request.
+   * @returns The persisted payment.
+   */
+  @Post()
+  createPayment(@Body() dto: CreatePaymentDto): Promise<PaymentResponseDto> {
+    return this.paymentService.createPayment(dto);
+  }
 
   /**
    * Retrieve a payment by id.

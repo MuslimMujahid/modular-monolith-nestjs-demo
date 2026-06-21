@@ -18,6 +18,45 @@ services:
       timeout: 5s
       retries: 10
 
+  # ---------------------------------------------------------------------------
+  # Standalone Payment microservice
+  # ---------------------------------------------------------------------------
+  # On the demo/payment-as-microservice branch the Payment context has been
+  # extracted from the monolith. It owns the payments table in its own database
+  # and exposes the same REST contract the monolith previously exposed.
+  # ---------------------------------------------------------------------------
+  payment-service:
+    build:
+      context: .
+      dockerfile: apps/payment-service/Dockerfile
+    container_name: modular-monolith-payment-service
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@payment-postgres:5432/payment_service?schema=public
+      PORT: 3001
+      NODE_ENV: production
+    ports:
+      - '3001:3001'
+    depends_on:
+      payment-postgres:
+        condition: service_healthy
+
+  payment-postgres:
+    image: postgres:16-alpine
+    container_name: modular-monolith-payment-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: payment_service
+    ports:
+      - '5433:5432'
+    volumes:
+      - payment_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d payment_service']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   api:
     build:
       context: .
@@ -25,6 +64,7 @@ services:
     container_name: modular-monolith-api
     environment:
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/modular_monolith?schema=public
+      PAYMENT_SERVICE_URL: http://payment-service:3001
       PORT: 3000
       NODE_ENV: production
     ports:
@@ -32,6 +72,9 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      payment-service:
+        condition: service_started
 
 volumes:
   postgres_data:
+  payment_postgres_data:

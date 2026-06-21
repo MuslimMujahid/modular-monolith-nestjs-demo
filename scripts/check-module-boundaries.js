@@ -34,7 +34,6 @@ const implAliasPattern = /@(?:customer|product|payment|notification|order)\/impl
 const allImplAliases = [
   '@customer/impl',
   '@product/impl',
-  '@payment/impl',
   '@notification/impl',
   '@order/impl',
 ];

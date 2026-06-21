@@ -1,10 +1,8 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// The modular monolith intentionally uses a single PostgreSQL database with
-// module-owned tables. Each bounded context owns its own models and exposes
-// data only through its client package. No foreign keys cross module boundaries
-// except inside the product context (brand/category) and order context (order/items).
+// Prisma schema for the modular monolith aggregator app.
+// On the demo/payment-as-microservice branch, the Payment table is removed from
+// this schema because payment persistence now lives in the standalone payment
+// microservice. The Order model still stores the paymentId as a plain string,
+// but it never queries the payments table directly.
 generator client {
   provider = "prisma-client-js"
   output   = "./generated/client"
@@ -60,17 +58,6 @@ model Product {
   updatedAt   DateTime @updatedAt @map("updated_at")
 
   @@map("products")
-}
-
-model Payment {
-  id        String   @id @default(uuid())
-  orderId   String   @map("order_id")
-  amount    Decimal  @db.Decimal(19, 2)
-  status    String
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-
-  @@map("payments")
 }
 
 model Notification {

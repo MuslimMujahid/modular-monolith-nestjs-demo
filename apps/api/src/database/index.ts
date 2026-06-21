@@ -8,7 +8,6 @@ export type {
   Product,
   Brand,
   Category,
-  Payment,
   Notification,
   Order,
   OrderItem,
