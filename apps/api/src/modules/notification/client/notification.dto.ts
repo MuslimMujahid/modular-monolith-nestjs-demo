@@ -15,14 +15,14 @@ export class SendNotificationDto {
    */
   @IsString()
   @IsNotEmpty()
-  target: string;
+  target!: string;
 
   /**
    * Human-readable message body to deliver.
    */
   @IsString()
   @IsNotEmpty()
-  message: string;
+  message!: string;
 }
 
 /**
@@ -31,17 +31,17 @@ export class SendNotificationDto {
  */
 export class NotificationResponseDto {
   @IsString()
-  id: string;
+  id!: string;
 
   @IsString()
-  target: string;
+  target!: string;
 
   @IsString()
-  message: string;
+  message!: string;
 
   @IsDate()
-  createdAt: Date;
+  createdAt!: Date;
 
   @IsDate()
-  updatedAt: Date;
+  updatedAt!: Date;
 }

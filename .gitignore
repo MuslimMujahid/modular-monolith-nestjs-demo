@@ -29,7 +29,7 @@ Thumbs.db
 
 # Prisma
 prisma/generated/
-apps/api/src/database/prisma/generated/
+apps/*/src/database/prisma/generated/
 
 # turbo
 .turbo
