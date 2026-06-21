@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "resolvePackageJsonExports": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2023",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "paths": {
+      "@shared": ["src/shared"],
+      "@shared/*": ["src/shared/*"],
+      "@database": ["src/database"],
+      "@database/*": ["src/database/*"],
+      "@customer/client": ["src/modules/customer/client"],
+      "@customer/impl": ["src/modules/customer/impl"],
+      "@product/client": ["src/modules/product/client"],
+      "@product/impl": ["src/modules/product/impl"],
+      "@payment/client": ["src/modules/payment/client"],
+      "@payment/impl": ["src/modules/payment/impl"],
+      "@notification/client": ["src/modules/notification/client"],
+      "@notification/impl": ["src/modules/notification/impl"],
+      "@order/client": ["src/modules/order/client"],
+      "@order/impl": ["src/modules/order/impl"]
+    },
+    "incremental": true,
+    "skipLibCheck": true,
+    "strictNullChecks": true,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitAny": true,
+    "strictBindCallApply": true,
+    "noFallthroughCasesInSwitch": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "modular-monolith-nestjs-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NestJS port of ProgrammerZamanNow Modular Monolith E-Commerce Demo",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "start": "turbo run start --filter=@modular-monolith/api",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "db:generate": "turbo run db:generate",
+    "db:migrate": "turbo run db:migrate",
+    "db:seed": "turbo run db:seed",
+    "db:studio": "turbo run db:studio",
+    "typecheck": "turbo run typecheck",
+    "check:boundaries": "node scripts/check-module-boundaries.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@9.0.0"
+}
